@@ -24,9 +24,18 @@ abstract class LibRedirectCodeExtractor @Inject constructor(
 
     @TaskAction
     fun extract() {
-        executable = BunLocator().bunPath(execOperations)?.pathString ?: error("Bun not found")
+        val bunPath = BunLocator().bunPath(execOperations)?.pathString ?: error("Bun not found")
+        val apiDir = outputDir.get().dir("api").asFile
+
+        // TODO: Clean this up
+        execOperations.exec {
+            executable = bunPath
+            args = listOf("install", "--frozen-lockfile", "--cwd", apiDir.absolutePath)
+        }
+
+        executable = bunPath
         args = listOf(extractorJsPath.get().toString(), outputDir.get().toString())
-        environment("NODE_PATH", outputDir.get().dir("api/node_modules").asFile.absolutePath)
+        environment("NODE_PATH", apiDir.resolve("node_modules").absolutePath)
         super.exec()
     }
 }
