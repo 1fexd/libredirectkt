@@ -26,6 +26,7 @@ abstract class LibRedirectCodeExtractor @Inject constructor(
     fun extract() {
         executable = BunLocator().bunPath(execOperations)?.pathString ?: error("Bun not found")
         args = listOf(extractorJsPath.get().toString(), outputDir.get().toString())
+        environment("NODE_PATH", outputDir.get().dir("api/node_modules").asFile.absolutePath)
         super.exec()
     }
 }
