@@ -99,6 +99,17 @@
           "instanceList": false,
           "url": "https://github.com/FreeTubeApp/FreeTube"
         },
+        "opentubex": {
+          "excludeTargets": [
+            2,
+            3
+          ],
+          "name": "OpenTubeX",
+          "embeddable": false,
+          "desktopApp": true,
+          "instanceList": false,
+          "url": "https://github.com/OpenTubeX/OpenTubeX"
+        },
         "yattee": {
           "excludeTargets": [
             2,
@@ -202,6 +213,13 @@
           "instanceList": true,
           "url": "https://github.com/zedeus/nitter",
           "localhost": true
+        },
+        "shitter": {
+          "name": "Shitter",
+          "embeddable": true,
+          "instanceList": true,
+          "url": "https://codeberg.org/shitter/shitter",
+          "localhost": true
         }
       },
       "targets": [
@@ -217,7 +235,7 @@
         "enabled": false,
         "redirectType": "main_frame",
         "unsupportedUrls": "bypass",
-        "frontend": "nitter",
+        "frontend": "shitter",
         "instance": "public",
         "redirectOnlyInIncognito": false
       },
@@ -311,7 +329,7 @@
         }
       },
       "targets": [
-        "^https?:\\/{2}(www\\.|old\\.|np\\.|new\\.|amp\\.)?(reddit|reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad)\\.(com|onion)(?\u003d\\/u(ser)?\\/|\\/r\\/|\\/search|\\/new|\\/comments|\\/?$)",
+        "^https?:\\/{2}(www\\.|old\\.|np\\.|new\\.|amp\\.)?(reddit|reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad)\\.(com|onion)(?\u003d\\/u(ser)?\\/|\\/r\\/|\\/search|\\/new|\\/comments\\/|\\/?$)",
         "^https?:\\/{2}((i|(external-)?preview)\\.)?redd\\.it"
       ],
       "name": "Reddit",
@@ -324,6 +342,38 @@
       },
       "imageType": "svg",
       "url": "https://reddit.com"
+    },
+    "gelbooru": {
+      "frontends": {
+        "gelbooru-go": {
+          "name": "Gelbooru-go",
+          "embeddable": true,
+          "instanceList": true,
+          "url": "https://git.bloat.cat/vlnst/gelbooru-go"
+        },
+        "booruview": {
+          "name": "BooruView",
+          "embeddable": true,
+          "instanceList": true,
+          "url": "https://codeberg.org/jessienyan/booruview"
+        }
+      },
+      "targets": [
+        "^https?:\\/{2}(www\\.)?gelbooru\\.com\\/",
+        "^https?:\\/{2}img[0-9]+\\.gelbooru\\.com\\/"
+      ],
+      "name": "Gelbooru",
+      "options": {
+        "enabled": false,
+        "redirectType": "main_frame",
+        "unsupportedUrls": "bypass",
+        "frontend": "gelbooru-go",
+        "instance": "public",
+        "redirectOnlyInIncognito": false
+      },
+      "imageType": "svg",
+      "embeddable": true,
+      "url": "https://gelbooru.com"
     },
     "tumblr": {
       "frontends": {
@@ -496,7 +546,7 @@
         "pixivFe": {
           "name": "PixivFE",
           "instanceList": true,
-          "url": "https://codeberg.org/VnPower/pixivfe"
+          "url": "https://gitlab.com/pixivfe/PixivFE"
         },
         "liteXiv": {
           "name": "LiteXiv",
@@ -819,29 +869,6 @@
       "imageType": "svgMono",
       "url": "https://github.com"
     },
-    "gitlab": {
-      "frontends": {
-        "laboratory": {
-          "name": "Laboratory",
-          "instanceList": true,
-          "url": "https://git.vitali64.duckdns.org/utils/laboratory.git/about/"
-        }
-      },
-      "targets": [
-        "^https?:\\/{2}gitlab\\.com\\/",
-        "^https?:\\/{2}gitlab\\.freedesktop\\.com\\/",
-        "^https?:\\/{2}gitlab\\.archlinux\\.com\\/"
-      ],
-      "name": "GitLab",
-      "options": {
-        "enabled": false,
-        "unsupportedUrls": "bypass",
-        "frontend": "laboratory",
-        "redirectOnlyInIncognito": false
-      },
-      "imageType": "svg",
-      "url": "https://gitlab.com/"
-    },
     "stackOverflow": {
       "frontends": {
         "anonymousOverflow": {
@@ -893,7 +920,7 @@
         "suds": {
           "name": "Suds",
           "instanceList": true,
-          "url": "https://git.vern.cc/cobra/Suds"
+          "url": "https://codeberg.org/cobra/Suds"
         }
       },
       "targets": [
@@ -914,7 +941,7 @@
         "unfunny": {
           "name": "UNfunny",
           "instanceList": true,
-          "url": "https://git.vern.cc/cobra/UNfunny"
+          "url": "https://codeberg.org/cobra/UNfunny"
         }
       },
       "targets": [
@@ -935,12 +962,12 @@
         "soprano": {
           "name": "Soprano",
           "instanceList": true,
-          "url": "https://git.vern.cc/cobra/Soprano"
+          "url": "https://codeberg.org/cobra/Soprano"
         },
         "mezzo": {
           "name": "Mezzo",
           "instanceList": true,
-          "url": "https://foundry.fsky.io/fsky/mezzo"
+          "url": "https://gitfield.org/fsky/mezzo"
         }
       },
       "targets": [
@@ -961,7 +988,7 @@
         "meme": {
           "name": "MeMe",
           "instanceList": true,
-          "url": "https://git.vern.cc/cobra/MeMe"
+          "url": "https://codeberg.org/cobra/MeMe"
         }
       },
       "targets": [
@@ -1021,27 +1048,6 @@
       "imageType": "svgMono",
       "url": "https://goodreads.com/"
     },
-    "wolframAlpha": {
-      "frontends": {
-        "wolfreeAlpha": {
-          "name": "WolfreeAlpha",
-          "instanceList": true,
-          "url": "https://git.disroot.org/wolfree"
-        }
-      },
-      "targets": [
-        "^https?:\\/{2}(www\\.)?wolframalpha\\.com\\/"
-      ],
-      "name": "Wolfram Alpha",
-      "options": {
-        "enabled": false,
-        "unsupportedUrls": "bypass",
-        "frontend": "wolfreeAlpha",
-        "redirectOnlyInIncognito": false
-      },
-      "imageType": "svg",
-      "url": "https://www.wolframalpha.com"
-    },
     "instructables": {
       "name": "Instructables",
       "frontends": {
@@ -1053,7 +1059,7 @@
         "destructables": {
           "name": "Destructables",
           "instanceList": true,
-          "url": "https://git.vern.cc/cobra/Destructables"
+          "url": "https://codeberg.org/cobra/Destructables"
         },
         "indestructables": {
           "name": "Indestructables",
@@ -1084,6 +1090,11 @@
           "name": "Wikimore",
           "instanceList": true,
           "url": "https://git.private.coffee/privatecoffee/wikimore"
+        },
+        "wikiviewer": {
+          "name": "WikiViewer",
+          "instanceList": true,
+          "url": "codeberg.org/bnyro/wikiviewer"
         }
       },
       "targets": [
@@ -1093,7 +1104,7 @@
       "options": {
         "enabled": false,
         "unsupportedUrls": "bypass",
-        "frontend": "wikiless",
+        "frontend": "wikimore",
         "redirectOnlyInIncognito": false
       },
       "imageType": "svg",
@@ -1155,15 +1166,6 @@
             3
           ]
         },
-        "searx": {
-          "name": "SearX",
-          "instanceList": true,
-          "url": "https://searx.github.io/searx/",
-          "excludeTargets": [
-            2,
-            3
-          ]
-        },
         "whoogle": {
           "name": "Whoogle",
           "instanceList": true,
@@ -1199,13 +1201,22 @@
             2,
             3
           ]
+        },
+        "degoog": {
+          "name": "Degoog",
+          "instanceList": true,
+          "url": "https://github.com/degoog-org/degoog",
+          "excludeTargets": [
+            2,
+            3
+          ]
         }
       },
       "targets": [
         "^https?:\\/{2}search\\.libredirect\\.invalid",
         "^https?:\\/{2}libredirect\\.github\\.io\\/\\?q",
-        "^https?:\\/{2}(www\\.)?google\\.com",
-        "^https?:\\/{2}(www\\.)?bing\\.com"
+        "^https?:\\/{2}(www\\.)?google\\.com\\/search\\?(?!([^#]*\u0026)?vsrid\u003d)",
+        "^https?:\\/{2}(www\\.)?bing\\.com\\/search\\?"
       ],
       "name": "Search",
       "options": {
@@ -1290,14 +1301,21 @@
           "instanceList": true,
           "embeddable": true,
           "url": "https://www.openstreetmap.org/"
+        },
+        "geo": {
+          "name": "Geo Protocol",
+          "instanceList": false,
+          "embeddable": false,
+          "url": "geo://"
         }
       },
       "targets": [
         "^https?:\\/{2}maps\\.libredirect\\.invalid",
         "^https?:\\/{2}(www\\.)?maps\\.google(\\.[a-z]{2,3}){1,2}\\/",
-        "^https?:\\/{2}(www\\.)?google(\\.[a-z]{2,3}){1,2}\\/maps\\/?"
+        "^https?:\\/{2}(www\\.)?google(\\.[a-z]{2,3}){1,2}\\/maps\\/?",
+        "^https?:\\/{2}consent\\.google\\.com.*maps\\.google"
       ],
-      "name": "Maps",
+      "name": "Google Maps",
       "options": {
         "redirectType": "main_frame",
         "enabled": false,
@@ -1498,7 +1516,7 @@
         "nerdsForNerds": {
           "name": "NerdsforNerds",
           "instanceList": true,
-          "url": "https://git.vern.cc/cobra/NerdsforNerds"
+          "url": "https://codeberg.org/cobra/NerdsforNerds"
         },
         "ducksForDucks": {
           "name": "Ducks for Ducks",
@@ -1524,7 +1542,7 @@
         "koub": {
           "name": "Koub",
           "instanceList": true,
-          "url": "https://codeberg.org/gospodin/koub"
+          "url": "https://git.bloat.cat/gospodin/koub"
         }
       },
       "targets": [
