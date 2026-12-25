@@ -1,7 +1,10 @@
 @file:Suppress("UnstableApiUsage")
 
-import com.gitlab.grrfe.gradlebuild.config.MavenRepository
 import com.gitlab.grrfe.gradlebuild.config.configureRepositories
+import com.gitlab.grrfe.gradlebuild.repository.GrrfeRepository
+import com.gitlab.grrfe.gradlebuild.repository.google
+import com.gitlab.grrfe.gradlebuild.repository.jitpack
+import com.gitlab.grrfe.gradlebuild.repository.*
 import fe.build.dependencies.Grrfe
 
 rootProject.name = "libredirect"
@@ -43,9 +46,10 @@ plugins {
 }
 
 configureRepositories(
-    MavenRepository.MavenCentral,
-    MavenRepository.Jitpack,
-    MavenRepository.Google,
+    MavenRepository.google(),
+    MavenRepository.mavenCentral(),
+    GrrfeRepository.std(),
+    MavenRepository.jitpack(),
     mode = RepositoriesMode.PREFER_PROJECT
 )
 
